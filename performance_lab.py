@@ -8,16 +8,31 @@
 
 def most_frequent(numbers):
     # Your code here
-    pass
+    if not numbers:
+        return None
+    
+    frequency = {}
+    max_count = 0
+    most_common = numbers[0]
+
+    for num in numbers:
+        frequency[num] = frequency.get(num, 0) + 1
+        if frequency[num] > max_count:
+            max_count = frequency[num]
+            most_common = num
+
+    return most_common
+
+print(most_frequent([1, 3, 2, 3, 4, 1, 3])) #Should print 3
 
 """
 Time and Space Analysis for problem 1:
-- Best-case:
-- Worst-case:
-- Average-case:
-- Space complexity:
-- Why this approach?
-- Could it be optimized?
+- Best-case: O(n)
+- Worst-case: O(n)
+- Average-case: O(n)
+- Space complexity: O(n)
+- Why this approach? It allowed me to count occurrences in a single pass with average time while also keeping track of the frequency of the numbers in the input.
+- Could it be optimized? In my opinion, time complexity seems to be optimized already.
 """
 
 
@@ -30,16 +45,26 @@ Time and Space Analysis for problem 1:
 
 def remove_duplicates(nums):
     # Your code here
-    pass
+    seen = set()
+    result = [] #This will be the final list without duplicates
+
+    for num in nums: #Will add numbers if they haven't already been seen
+        if num not in seen:
+            seen.add(num)
+            result.append(num)
+
+    return result
+
+print(remove_duplicates([4, 5, 4, 6, 5, 7])) #Should print [4, 5, 6, 7]
 
 """
 Time and Space Analysis for problem 2:
-- Best-case:
-- Worst-case:
-- Average-case:
-- Space complexity:
-- Why this approach?
-- Could it be optimized?
+- Best-case: O(n)
+- Worst-case: O(n)
+- Average-case: O(n)
+- Space complexity: O(n)
+- Why this approach? This approach allowed average-time checks for the duplicates, with a straight forward pass. Resulting list preserved the original order of the numbers.
+- Could it be optimized? In my opinion, time complexity seems to be optimized already.
 """
 
 
@@ -53,16 +78,27 @@ Time and Space Analysis for problem 2:
 
 def find_pairs(nums, target):
     # Your code here
-    pass
+    seen = set() #Stores what has already been seen
+    pairs = set() #Stores unique pairs
+
+    for num in nums:
+        complement = target - num
+        if complement in seen:
+            pairs.add(tuple(sorted((num, complement)))) #This will make things like (2, 3) or (3, 2) the same
+        seen.add(num)
+
+    return list(pairs)
+
+print(find_pairs([1, 2, 3, 4], 5)) #Should print [(1, 4), (2, 3)]
 
 """
 Time and Space Analysis for problem 3:
-- Best-case:
-- Worst-case:
-- Average-case:
-- Space complexity:
-- Why this approach?
-- Could it be optimized?
+- Best-case: O(n)
+- Worst-case: O(n)
+- Average-case: O(n)
+- Space complexity: O(n)
+- Why this approach? This approach allows for the pairs to be stored and esures uniqueness, in a valid/efficient way.
+- Could it be optimized? Time complexity is optimezed for the unsorted data, it would need a different optimization technique if it was sorted.
 """
 
 
@@ -76,15 +112,35 @@ Time and Space Analysis for problem 3:
 
 def add_n_items(n):
     # Your code here
-    pass
+    capacity = 2
+    current_list = [None] * capacity
+    size = 0 
+
+    for i in range(1, n + 1):
+        if size == capacity: #Getting ready to resize/double
+            print(f"Resizing: Current capacity {capacity}, doubling to {capacity * 2}")
+            new_list = [None] * (capacity * 2) 
+            for j in range(size):
+                new_list[j] = current_list[j]
+            current_list = new_list
+            capacity *= 2
+
+        # Adding the new element
+        current_list[size] = i
+        size += 1
+
+    print("Final list:", current_list[:size])
+
+#Example
+add_n_items(6)
 
 """
 Time and Space Analysis for problem 4:
-- When do resizes happen?
-- What is the worst-case for a single append?
-- What is the amortized time per append overall?
-- Space complexity:
-- Why does doubling reduce the cost overall?
+- When do resizes happen? Resizes occure because the number of elements have reached the capacity.
+- What is the worst-case for a single append? The worst-case is when all exisiting elements have to be reinserted to large lists.
+- What is the amortized time per append overall? Amortized time per append would be O(1).
+- Space complexity: O(n)
+- Why does doubling reduce the cost overall? The doublings increase the capacity; ensures the average cost of each append stays constant.
 """
 
 
@@ -99,14 +155,21 @@ Time and Space Analysis for problem 4:
 
 def running_total(nums):
     # Your code here
-    pass
+    result = []
+    total = 0
+    for num in nums:
+        total += num #Adds current numbers to the running total
+        result.append(total) #Will store the running total
+    return result
+
+print(running_total([1, 2, 3, 4])) #Should print [1, 3, 6, 10]
 
 """
 Time and Space Analysis for problem 5:
-- Best-case:
-- Worst-case:
-- Average-case:
-- Space complexity:
-- Why this approach?
-- Could it be optimized?
+- Best-case: O(n)
+- Worst-case: O(n)
+- Average-case: O(n)
+- Space complexity: O(n)
+- Why this approach? This is the best approach because each element/input is processed once using efficient algorithms to find the running total.
+- Could it be optimized? Time complexity seems to be optimized already.
 """

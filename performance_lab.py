@@ -173,3 +173,14 @@ Time and Space Analysis for problem 5:
 - Why this approach? This is the best approach because each element/input is processed once using efficient algorithms to find the running total.
 - Could it be optimized? Time complexity seems to be optimized already.
 """
+
+"""
+Optimizing Question of Choosing
+Question #2
+
+def remove_duplicates(nums):
+    return list(dict.fromkeys(nums))
+
+This optimizes performance by having a still O(n) time, because the input will be iterated once. 
+It also optimizes space (O(n)) by using slightly less memory by using a dictionary instead of a set/list
+"""
